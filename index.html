@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Um presente digital de aniversário criado para uma única pessoa." />
+  <title>Feliz Aniversário</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <canvas id="glitterCanvas" aria-hidden="true"></canvas>
+  <div id="pageBalloons" class="page-balloons" aria-hidden="true"></div>
+  <div id="welcomeOverlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-label="Abertura do presente">
+    <div class="welcome-overlay__veil"></div>
+    <div class="welcome-overlay__panel">
+      <p class="welcome-overlay__eyebrow">Presente de aniversário</p>
+      <h2 id="welcomeTitle">Um instante para você</h2>
+      <p id="welcomeText">Antes de entrar, respira fundo. Isso foi montado com intenção.</p>
+      <button id="welcomeEnter" class="btn btn--primary welcome-overlay__button" type="button">
+        Abrir o presente
+      </button>
+    </div>
+    <div id="introBalloons" class="intro-balloons" aria-hidden="true"></div>
+  </div>
+  <div class="reading-progress" aria-hidden="true">
+    <span id="scrollProgress"></span>
+  </div>
+  <nav class="story-nav" aria-label="Navegação do presente">
+    <a href="#inicio" class="story-nav__item is-active" data-target="inicio" data-label="Abertura" aria-label="Abertura"></a>
+    <a href="#videos" class="story-nav__item" data-target="videos" data-label="Vídeos" aria-label="Vídeos"></a>
+    <a href="#cartas" class="story-nav__item" data-target="cartas" data-label="Cartas" aria-label="Cartas"></a>
+    <a href="#surpresa" class="story-nav__item" data-target="surpresa" data-label="Surpresa" aria-label="Surpresa"></a>
+    <a href="#encerramento" class="story-nav__item" data-target="encerramento" data-label="Encerramento" aria-label="Encerramento"></a>
+  </nav>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <header id="inicio" class="hero">
+    <div class="hero__grain" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--one" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--two" aria-hidden="true"></div>
+    <div class="hero__sparkles" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="container hero__layout">
+      <div class="hero__content reveal spotlight-card">
+        <h1 class="hero__title" id="heroName">NOME_DA_PESSOA</h1>
+        <p id="heroLead" class="hero__lead"></p>
+        <p id="heroSubtitle" class="hero__subtitle"></p>
+      </div>
+
+    </div>
+    <audio id="bgMusic" loop preload="none">
+      <source src="assets/audio/trilha.mp3" type="audio/mpeg" />
+      Seu navegador não suporta áudio em HTML5.
+    </audio>
+  </header>
+
+  <section class="dedication-bar" aria-label="Assinatura visual do presente">
+    <div class="container dedication-bar__content">
+      <p id="dedicationBarText">Cada detalhe desta página foi pensado com calma.</p>
+      <span id="dedicationMonogram" class="dedication-bar__monogram" aria-hidden="true">FA</span>
+    </div>
+  </section>
+
+  <main class="main-shell">
+    <div class="main-ornaments" aria-hidden="true">
+      <span class="main-orb main-orb--one"></span>
+      <span class="main-orb main-orb--two"></span>
+      <span class="main-orb main-orb--three"></span>
+    </div>
+    <section id="videos" class="section section--soft">
+      <div class="container">
+        <div class="section-shell section-shell--video spotlight-card">
+          <div class="section__head reveal">
+            <p class="section__eyebrow">Mensagens em vídeo</p>
+            <h2>Feliz aniversário em voz</h2>
+            <p>Assista às mensagens de Jean e Marcel para desbloquear as próximas seções.</p>
+          </div>
+          <div id="videoList" class="video-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cartas" class="section">
+      <div class="container letters">
+        <div class="section-shell section-shell--letters spotlight-card">
+          <div class="section__head reveal">
+            <p class="section__eyebrow">Onde mora o coração</p>
+            <h2>Cartas digitais</h2>
+            <p>Cada frase foi colocada aqui para ser lida com calma.</p>
+          </div>
+
+          <div class="letters__layout">
+            <nav id="letterTabs" class="letter-tabs reveal" aria-label="Selecionar carta"></nav>
+            <article class="letter-card reveal">
+              <h3 id="letterTitle">Carta</h3>
+              <p id="letterText" class="letter-text" aria-live="polite"></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="surpresa" class="section surprise">
+      <div class="container reveal">
+        <div class="section-shell section-shell--surprise spotlight-card">
+          <p class="section__eyebrow">Conexão e surpresa</p>
+          <h2>
+            Entre o que foi dito e o que ficou<br />
+            nos pequenos gestos
+            <button id="secretTrigger" class="secret-heart" type="button" aria-label="Ativar surpresa escondida">💖</button>
+          </h2>
+          <p class="surprise__hint">
+            Às vezes não é o que a gente fala,<br />
+            mas o jeito de estar presente.<br />
+            E você sempre esteve.
+          </p>
+          <p id="surpriseMessage" class="surprise__message" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="encerramento" class="section closing">
+      <div class="container reveal">
+        <div class="section-shell section-shell--closing spotlight-card">
+          <p class="section__eyebrow">Fechamento</p>
+          <h2 id="closingHeadline">Obrigado por ser quem você é.</h2>
+          <p id="closingText"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p id="footerSignature"></p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
