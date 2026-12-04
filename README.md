@@ -106,3 +106,7 @@ Abra `index.html` no navegador.
 - [ ] A surpresa gera reação emocional imediata
 - [ ] Layout está bom em desktop e mobile
 - [ ] Contraste e legibilidade estão bons
+
+## Créditos, licenças e políticas
+
+Consulte [CREDITOS_E_DIREITOS.md](CREDITOS_E_DIREITOS.md) para créditos, autoria, termos dos recursos de terceiros e observações sobre direitos de uso.
